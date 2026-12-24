@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+  Identity: graphite / near-black base with one vivid accent — chartreuse lime.
+  Dark-mode-first, like the current wave of premium dev tools (Linear, Raycast, Arc).
+  Light mode stays clean graphite-on-white; the accent darkens to olive there for contrast.
+  60% dominant = graphite/white canvas · 30% secondary = elevated panel surfaces · 10% accent = lime
+*/
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Ink: graphite / near-black — dark surfaces, headings, permanent sidebar */
+  --color-ink-50: #F4F5F7;
+  --color-ink-100: #E6E8EC;
+  --color-ink-200: #CBCED8;
+  --color-ink-300: #A6AAB9;
+  --color-ink-400: #7A8094;
+  --color-ink-500: #565B6B;
+  --color-ink-600: #3F4350;
+  --color-ink-700: #2B2E38;
+  --color-ink-800: #1C1E24;
+  --color-ink-900: #141519;
+  --color-ink-950: #0A0B0D;
+
+  /* Sand: cool neutral — the 60% canvas and 30% card surfaces in light mode */
+  --color-sand-50: #FFFFFF;
+  --color-sand-100: #F7F8FA;
+  --color-sand-200: #EEF0F3;
+  --color-sand-300: #DDE0E6;
+  --color-sand-400: #C2C6CE;
+  --color-sand-500: #9FA4AF;
+  --color-sand-600: #74798A;
+  --color-sand-700: #565B6B;
+  --color-sand-800: #363A45;
+  --color-sand-900: #1E2128;
+
+  /* Ember: chartreuse lime — the 10% accent. Vivid for dark-mode/backgrounds, deepened to olive for light-mode text contrast */
+  --color-ember-50: #F6FFE3;
+  --color-ember-100: #E9FFBC;
+  --color-ember-200: #D6FF86;
+  --color-ember-300: #C2FF52;
+  --color-ember-400: #B6FF2E;
+  --color-ember-500: #9FE817;
+  --color-ember-600: #7FBE10;
+  --color-ember-700: #5F8F0C;
+  --color-ember-800: #456708;
+  --color-ember-900: #2E4505;
+
+  /* Spectral: secondary cool glow used only in 3D / gradient accents, never as a UI token */
+  --color-spectral-cyan: #3BD8FF;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-sand-200 text-ink-950 dark:bg-ink-950 dark:text-sand-100;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-sand-400 dark:bg-ink-700;
+  border-radius: 999px;
+}
+
+/* Intro: every element travels from its own start point and settles into place with a slight overshoot. */
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes intro-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes intro-slide-top {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fade-slide-up 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.intro-sidebar {
+  animation: intro-slide-left 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-topbar {
+  animation: intro-slide-top 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 90ms;
+}
+
+/* Solid surface card: the 30% secondary tone against the 60% canvas. No blur, no gradients. */
+.surface-card {
+  @apply bg-sand-50 border border-sand-300/70 dark:bg-ink-900 dark:border-ink-700;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(182, 255, 46, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
