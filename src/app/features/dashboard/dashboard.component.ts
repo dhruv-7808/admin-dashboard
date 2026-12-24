@@ -8,9 +8,6 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
 import { AreaChartComponent } from '../../shared/charts/area-chart.component';
 import { DonutChartComponent } from '../../shared/charts/donut-chart.component';
 import { IconComponent } from '../../shared/components/icon.component';
-import { CountUpComponent } from '../../shared/components/count-up.component';
-import { HeroOrbComponent } from '../../shared/three/hero-orb.component';
-
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -22,18 +19,16 @@ import { HeroOrbComponent } from '../../shared/three/hero-orb.component';
     AreaChartComponent,
     DonutChartComponent,
     IconComponent,
-    CountUpComponent,
-    HeroOrbComponent,
   ],
   template: `
     <div class="space-y-6">
       <!-- Hero -->
-      <div class="animate-in relative overflow-hidden rounded-xl bg-ink-900 lg:grid lg:grid-cols-3" style="animation-delay: 140ms">
+      <div class="animate-in relative overflow-hidden rounded-xl bg-ink-900" style="animation-delay: 140ms">
         <div class="dot-grid pointer-events-none absolute inset-0 opacity-60"></div>
         <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-ember-500/10 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-[#3BD8FF]/10 blur-3xl"></div>
 
-        <div class="relative flex flex-col justify-center gap-6 p-6 sm:p-8 lg:col-span-2">
+        <div class="relative flex flex-col justify-center gap-6 p-6 sm:p-8">
           <div class="max-w-xl">
             <p class="text-xs font-semibold uppercase tracking-widest text-ember-400">Store Overview · Dec 2026</p>
             <h2 class="font-display mt-2 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
@@ -53,38 +48,13 @@ import { HeroOrbComponent } from '../../shared/three/hero-orb.component';
               </a>
             </div>
           </div>
-
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
-            <div class="rounded-lg border border-ink-700 bg-ink-800/60 px-2.5 py-3 text-center sm:px-5 sm:py-4">
-              <p class="font-display tabular-nums text-lg font-extrabold text-white sm:text-2xl">
-                <app-count-up [value]="3218" [decimals]="0" />
-              </p>
-              <p class="mt-1 text-[10px] text-ink-300 sm:text-[11px]">Orders</p>
-            </div>
-            <div class="rounded-lg border border-ink-700 bg-ink-800/60 px-2.5 py-3 text-center sm:px-5 sm:py-4">
-              <p class="font-display tabular-nums text-lg font-extrabold text-white sm:text-2xl">
-                <app-count-up [value]="98.2" [decimals]="1" suffix="%" />
-              </p>
-              <p class="mt-1 text-[10px] text-ink-300 sm:text-[11px]">Fulfilled</p>
-            </div>
-            <div class="rounded-lg border border-ink-700 bg-ink-800/60 px-2.5 py-3 text-center sm:px-5 sm:py-4">
-              <p class="font-display tabular-nums text-lg font-extrabold text-white sm:text-2xl">
-                <app-count-up [value]="4.8" [decimals]="1" suffix="/5" />
-              </p>
-              <p class="mt-1 text-[10px] text-ink-300 sm:text-[11px]">Rating</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative h-56 sm:h-64 lg:h-auto">
-          <app-hero-orb class="absolute inset-0" />
         </div>
       </div>
 
-      <!-- Stat cards (bento: the lead metric gets a wider feature slot) -->
+      <!-- Stat cards -->
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         @for (stat of stats; track stat.label; let i = $index) {
-          <app-stat-card [stat]="stat" [index]="i + 2" [class.xl:col-span-2]="i === 0" />
+          <app-stat-card [stat]="stat" [index]="i + 2" />
         }
       </div>
 
